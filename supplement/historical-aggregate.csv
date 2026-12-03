@@ -1,0 +1,9 @@
+scan,lower_q_exclusive,upper_q_inclusive,moduli_count,cutoff_p,statistic,q,p1,p2,second_k,value,source,provenance
+strong,1,2822210958,136291567,1000000000000000,unresolved_intervals,,,,,20,evidence/original-00-strong.txt,original run
+strong,1,2822210958,136291567,1000000000000000,matching_n_q_pairs,5,,,,1,evidence/original-00-strong.txt,original run (n=13)
+two-witnesses,2822210958,4500000000,76222756,1000000000000000,largest_second_prime,4425535123,247829966887,2230469701991,252,,evidence/original-01-two.txt,original run
+two-witnesses,2822210958,4500000000,76222756,1000000000000000,largest_second_multiplier,4425535123,247829966887,2230469701991,252,,evidence/original-01-two.txt,original run
+two-witnesses,4500000000,7500000000,133312289,1000000000000000,largest_second_prime,7145761663,42874569977,3344216458283,234,,evidence/original-02-two.txt,original run
+two-witnesses,4500000000,7500000000,133312289,1000000000000000,largest_second_multiplier,6335206063,2964876437483,3167603031499,250,,evidence/original-02-two.txt,original run
+two-witnesses,7500000000,21000000000,578497877,1000000000000000,largest_second_prime,19454846471,3501872364779,10739075251991,276,,evidence/original-03-two.txt,original run
+two-witnesses,7500000000,21000000000,578497877,1000000000000000,largest_second_multiplier,17480515991,4370128997749,10488309594599,300,,evidence/original-03-two.txt,original run

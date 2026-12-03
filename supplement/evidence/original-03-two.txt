@@ -1,0 +1,7 @@
+Completed 1648/1688 modulus segments, 565197999 primes, elapsed 23m58s.
+Completed 1664/1688 modulus segments, 570586339 primes, elapsed 24m12s.
+Completed 1680/1688 modulus segments, 575973384 primes, elapsed 24m26s.
+Verified two distinct primes p < 1000000000000000 congruent to -1 modulo each of 578497877 primes q in (7500000000, 21000000000].
+Largest second witness: q=19454846471 p1=3501872364779 p2=10739075251991 k=276.
+Largest second multiplier: q=17480515991 p1=4370128997749 p2=10488309594599 k=300.
+Elapsed: 24m32.2504876s.

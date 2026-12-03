@@ -1,0 +1,27 @@
+Completed 16/375 modulus segments, 5755170 primes, elapsed 7s.
+Completed 32/375 modulus segments, 11504292 primes, elapsed 14s.
+Completed 48/375 modulus segments, 17244103 primes, elapsed 22s.
+Completed 64/375 modulus segments, 22977666 primes, elapsed 31s.
+Completed 80/375 modulus segments, 28705111 primes, elapsed 39s.
+Completed 96/375 modulus segments, 34426940 primes, elapsed 46s.
+Completed 112/375 modulus segments, 40141263 primes, elapsed 53s.
+Completed 128/375 modulus segments, 45850008 primes, elapsed 1m0s.
+Completed 144/375 modulus segments, 51554113 primes, elapsed 1m7s.
+Completed 160/375 modulus segments, 57252139 primes, elapsed 1m14s.
+Completed 176/375 modulus segments, 62943076 primes, elapsed 1m27s.
+Completed 192/375 modulus segments, 68629199 primes, elapsed 1m37s.
+Completed 208/375 modulus segments, 74311253 primes, elapsed 1m44s.
+Completed 224/375 modulus segments, 79987389 primes, elapsed 1m51s.
+Completed 240/375 modulus segments, 85656149 primes, elapsed 2m2s.
+Completed 256/375 modulus segments, 91322150 primes, elapsed 2m10s.
+Completed 272/375 modulus segments, 96983294 primes, elapsed 2m18s.
+Completed 288/375 modulus segments, 102639092 primes, elapsed 2m26s.
+Completed 304/375 modulus segments, 108289798 primes, elapsed 2m36s.
+Completed 320/375 modulus segments, 113937034 primes, elapsed 2m46s.
+Completed 336/375 modulus segments, 119578174 primes, elapsed 2m56s.
+Completed 352/375 modulus segments, 125214717 primes, elapsed 3m5s.
+Completed 368/375 modulus segments, 130849162 primes, elapsed 3m12s.
+Verified two distinct primes p < 1000000000000000 congruent to -1 modulo each of 133312289 primes q in (4500000000, 7500000000].
+Largest second witness: q=7145761663 p1=42874569977 p2=3344216458283 k=234.
+Largest second multiplier: q=6335206063 p1=2964876437483 p2=3167603031499 k=250.
+Elapsed: 3m16.6166533s.

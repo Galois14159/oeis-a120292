@@ -1,0 +1,35 @@
+Completed 32/353 divisor segments, 13989538 primes, elapsed 39s.
+Completed 64/353 divisor segments, 26953822 primes, elapsed 1m17s.
+Completed 96/353 divisor segments, 39583071 primes, elapsed 1m58s.
+Completed 128/353 divisor segments, 52005085 primes, elapsed 2m36s.
+Completed 160/353 divisor segments, 64275439 primes, elapsed 3m16s.
+Completed 192/353 divisor segments, 76429370 primes, elapsed 3m55s.
+Completed 224/353 divisor segments, 88486408 primes, elapsed 4m33s.
+Completed 256/353 divisor segments, 100462916 primes, elapsed 5m15s.
+Completed 288/353 divisor segments, 112370371 primes, elapsed 5m55s.
+Completed 320/353 divisor segments, 124215747 primes, elapsed 6m33s.
+Completed 352/353 divisor segments, 136005953 primes, elapsed 7m14s.
+gap q=5 t=3 end=58
+gap q=5 t=4 end=78
+gap q=7 t=3 end=82
+gap q=11 t=2 end=108
+gap q=11 t=3 end=130
+gap q=13 t=2 end=180
+gap q=13 t=3 end=232
+gap q=17 t=3 end=270
+gap q=23 t=3 end=366
+gap q=29 t=3 end=462
+gap q=31 t=3 end=556
+gap q=37 t=3 end=738
+gap q=43 t=3 end=772
+gap q=59 t=3 end=1296
+gap q=67 t=3 end=1606
+gap q=73 t=3 end=4816
+gap q=89 t=3 end=3202
+gap q=137 t=3 end=4656
+gap q=197 t=3 end=7878
+gap q=313 t=3 end=15648
+Pair n=13 q=5 p_n=41 N=250 v_q(N)=3 v_q(D)=2
+Enumerated all pairs (n,q) with p_n <= 1000000000000000, q | a_n and q^3 <= N_n.
+Prime divisors checked: 136291567 up to 2822210958. Witness gaps: 20. Matching pairs: 1.
+Elapsed: 7m15.4068547s.

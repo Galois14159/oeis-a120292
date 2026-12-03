@@ -1,0 +1,10 @@
+primecount 9.1, upstream Windows x64 binary
+Source: https://github.com/kimwalisch/primecount/releases/download/v9.1/primecount-9.1-win-x64.zip
+Archive SHA256: bb9b23bc3520fcc7ecbb63f16f4b23f33d2672aae776206ab3993c1b17c96cfd
+
+primecount 37346000000000000 --gourdon --threads=1
+1005804901158490
+
+primecount 37346000000000000 --deleglise-rivat --threads=1
+1005804901158490
+

@@ -1,0 +1,17 @@
+Completed 16/210 modulus segments, 5876366 primes, elapsed 7s.
+Completed 32/210 modulus segments, 11740322 primes, elapsed 14s.
+Completed 48/210 modulus segments, 17593277 primes, elapsed 22s.
+Completed 64/210 modulus segments, 23435475 primes, elapsed 29s.
+Completed 80/210 modulus segments, 29267624 primes, elapsed 36s.
+Completed 96/210 modulus segments, 35091038 primes, elapsed 44s.
+Completed 112/210 modulus segments, 40904379 primes, elapsed 51s.
+Completed 128/210 modulus segments, 46708982 primes, elapsed 58s.
+Completed 144/210 modulus segments, 52503871 primes, elapsed 1m5s.
+Completed 160/210 modulus segments, 58289270 primes, elapsed 1m12s.
+Completed 176/210 modulus segments, 64068223 primes, elapsed 1m19s.
+Completed 192/210 modulus segments, 69839711 primes, elapsed 1m25s.
+Completed 208/210 modulus segments, 75601741 primes, elapsed 1m32s.
+Verified two distinct primes p < 1000000000000000 congruent to -1 modulo each of 76222756 primes q in (2822210958, 4500000000].
+Largest second witness: q=4425535123 p1=247829966887 p2=2230469701991 k=252.
+Largest second multiplier: q=4425535123 p1=247829966887 p2=2230469701991 k=252.
+Elapsed: 1m33.1302457s.

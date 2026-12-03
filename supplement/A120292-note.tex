@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!40!black,citecolor=blue!40!black]{hyperref}
+\usepackage{xcolor}
+\newcommand{\noteauthor}{A120292 project contributors}
+\hypersetup{pdfauthor={\noteauthor},
+  pdftitle={A finite verification of the semiprime conjecture for OEIS A120292}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Qzero}{Q_0}
+\newtheorem*{theorem}{Finite verification}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{13pt}
+\raggedbottom
+\title{\bfseries A finite verification of the semiprime conjecture for OEIS A120292}
+\author{\noteauthor}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The OEIS conjecture for A120292 states that the reduced numerator of a
+rational determinant has at most two prime factors, counted with multiplicity.
+We verify it for the first \(1{,}005{,}804{,}901{,}158{,}490\) terms.
+The computation enumerates possible least prime factors of a counterexample
+and finds the corresponding factors in the denominator. An explicit upper
+bound for a sum of primes then extends the verified range. The question
+for arbitrary indices remains open.
+\end{abstract}
+
+\section{The determinant and the finite claim}
+Let \(p_i\) denote the \(i\)-th prime and let \(M_n\) have diagonal entries
+\(p_i/(p_i+1)\) and all off-diagonal entries equal to \(1\). A120292 is
+the absolute value \(a(n)\) of the numerator of \(\det M_n\) in lowest
+terms. Write \(\Om(k)\) for the number of prime factors of \(k\), counted
+with multiplicity, with \(\Om(1)=0\). The OEIS conjecture is
+\(\Om(a(n))\le2\) for every \(n\ge1\) \cite{oeis}.
+
+\begin{theorem}
+Let \(u=37{,}346{,}000{,}000{,}000{,}000\). For every prime endpoint
+\(p_n\le u\), one has \(\Om(a(n))\le2\). The number of such indices is
+\(\pi(u)=1{,}005{,}804{,}901{,}158{,}490\).
+\end{theorem}
+
+For real \(x\ge2\), put
+\[
+ N(x)=\sum_{p\le x}(p+1)-1,\qquad D(x)=\prod_{p\le x}(p+1).
+\]
+Writing \(J\) for the all-ones matrix, we have
+\[
+ M_n=J-\operatorname{diag}(1/(p_i+1)),\qquad
+ \det M_n=(-1)^{n+1}\frac{N(p_n)}{D(p_n)}
+\]
+by the matrix determinant lemma. Alexander Adamchuk's OEIS entry
+uses the scalar formula. In November 2026, \texttt{masmt555}
+reported an exact check of the first \(10^6\) terms and contributed
+a Lean formalization of the reduction \cite{oeis,prior}.
+At an endpoint write \(N=N(p_n)\) and \(D=D(p_n)\).
+Then \(a(n)=N/\gcd(N,D)\). If \(\Om(a(n))\ge3\) and \(q\) is its least
+prime factor, then
+\[
+ q^3\le a(n),\qquad v_q(N)>v_q(D),\qquad N\ge q^{3+v_q(D)} .
+\]
+In addition \(N\) is even: the summand for \(p=2\) is odd, the other
+summands are even, and we subtract one. For \(p_n\ge3\), \(D\) is even,
+so for odd \(q\) the last bound strengthens to
+\begin{equation}
+ N\ge 2q^{3+v_q(D)}. \label{eq:failure}
+\end{equation}
+Call a prime \(p\) with \(q\mid p+1\) a \emph{witness} for \(q\).
+Its contribution to \(v_q(D(x))\) is \(v_q(p+1)\) as soon as \(x\ge p\).
+
+\newpage
+\section{The exhaustive part of the computation}
+Fix \(x_0=10^{15}\) and use the integers
+\[
+ U=22{,}478{,}556{,}640{,}047{,}360{,}544{,}217{,}687{,}080,\qquad
+ \Qzero=\lfloor U^{1/3}\rfloor=2{,}822{,}210{,}958.
+\]
+To obtain \(N(x_0)\le U\), start from
+\(N(x)=(x+1)\pi(x)-1-\int_2^x\pi(t)\,dt\).
+For \(t\ge17\) use \(t/\log t<\pi(t)<1.26t/\log t\)
+\cite{rs}. In the integral over \([17,x]\) replace \(\log t\)
+by \(\log x\). Using \(\log x>0.69\lfloor\log_2 x\rfloor\) then gives
+\[
+ U=\left\lceil\frac{76x_0^2+126x_0+14450}
+                         {69\lfloor\log_2 x_0\rfloor}\right\rceil .
+\]
+The following two outputs are used below. The implementation is
+\texttt{search\_a120292.go} in the supplement.
+
+\smallskip
+\noindent\textbf{First output.}
+For endpoints \(p_n\le x_0\), the only pair \((n,q)\) with \(q\) prime,
+\(q\mid a(n)\) and \(q^3\le N(p_n)\) is \((13,5)\).
+Also, for every prime \(q\le\Qzero\),
+\begin{equation}
+ v_q(D(x_0))\ge \lfloor\log_q U\rfloor . \label{eq:strong}
+\end{equation}
+Here \(\lfloor\log_q U\rfloor\) is computed by integer powers.
+For the exceptional pair \(p_{13}=41,\ N(41)=250\). The witnesses
+\(19,29\) each supply one factor of \(5\) and the denominator is even.
+Thus \(a(13)=5\). Every failure below \(x_0\) would have supplied a pair
+in this test, which proves the claim in that range.
+
+\smallskip
+\noindent\textbf{How the first output is obtained.}
+The segmented sieve enumerates all \(136{,}291{,}567\) primes \(q\le\Qzero\).
+Let \(W_j\) be the least witness endpoint at which \(v_q(D)\ge j\), so a
+single prime may supply several successive units. Before \(W_j\), a pair
+whose first missing unit is \(j=v_q(D)+1\) requires
+\(N\ge q^{\max(3,j)}\).
+Put \(y=W_j-1\) if \(W_j\le x_0\) and \(y=x_0\) otherwise. An upper
+bound \(C(y)\) for \(N(y)\) is obtained by summing \(m+1\) over
+\(2,3,5\) up to \(y\) and all integers \(1<m\le y\) coprime to \(30\),
+and subtracting one (take \(C(y)=0\) for \(y<2\)). If
+\(C(y)<q^{\max(3,j)}\), every endpoint concerned is excluded. Otherwise
+the program records the interval ending at \(y\). Powers exceeding \(U\)
+are unnecessary. The strong scan recorded 20 intervals. An ordinary sieve
+replayed their prime prefixes, accumulating \(N\) and all relevant
+denominator valuations exactly, and found the single pair above.
+
+The implementation rejects any replay ending above \(25{,}000{,}000\).
+Since \(C(x_0)\ge U\) (also directly checked by the integer formula),
+any missing unit \(j\le\lfloor\log_q U\rfloor\) at \(x_0\) would
+force such a replay. If a missing unit was already encountered earlier
+in the loop for that \(q\), the same endpoint \(x_0\) would be recorded.
+Successful completion therefore also establishes \eqref{eq:strong}.
+
+\newpage
+\noindent\textbf{Second output.}
+Put \(Q=21{,}000{,}000{,}000\). Each prime \(\Qzero<q\le Q\) has two
+distinct prime witnesses \(p<x_0\). The table lists the number of
+moduli in each interval and the largest second witness.
+\begin{center}\small
+\begin{tabular}{@{}r r r r@{}}
+\toprule
+Lower bound, excl. & Upper bound, incl. & Prime moduli & Largest second witness\\
+\midrule
+\(2{,}822{,}210{,}958\)&\(4{,}500{,}000{,}000\)&\(76{,}222{,}756\)&\(2{,}230{,}469{,}701{,}991\)\\
+\(4{,}500{,}000{,}000\)&\(7{,}500{,}000{,}000\)&\(133{,}312{,}289\)&\(3{,}344{,}216{,}458{,}283\)\\
+\(7{,}500{,}000{,}000\)&\(21{,}000{,}000{,}000\)&\(578{,}497{,}877\)&\(10{,}739{,}075{,}251{,}991\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For odd \(q>3\), the possible witnesses are \(2kq-1\) for \(k\ge1\).
+For \(q=3\) the first scan also includes \(p=2\); for \(q=2\) it
+tests every odd candidate starting at \(3\). Both scans use trial division
+by small primes and a deterministic Miller--Rabin test. The code switches
+base sets at their documented thresholds, using the seven bases
+\(2,325,9375,28178,450775,9780504,1795265022\) in the highest range.
+All candidates tested are at most \(10^{15}\) \cite{mr}.
+
+\section{Extension to the final endpoint}
+For \(x\ge110{,}118{,}925\) and \(0<s\le\log x\), Axler's upper bound
+for the sum of the primes and \(\pi(x)\le x\) give \cite[Theorem 1.1]{axler}
+\[
+ N(x)< B(x,s)=x+x^2\left(\frac1{2s}+\frac1{4s^2}
+             +\frac1{4s^3}+\frac{53}{80s^4}\right).
+\]
+With \(s=38.159002<\log u\), exact rational arithmetic gives
+\[
+ \lfloor B(u,s)\rfloor=18{,}521{,}331{,}563{,}959{,}979{,}455{,}525{,}485{,}491{,}772
+ <2Q^3.
+\]
+Consequently \(N(p_n)<2Q^3\) at all endpoints \(p_n\le u\).
+Suppose \(x_0\le p_n\le u\) were a counterexample and let \(q\) be its least
+remaining prime factor. Write \(t=v_q(D(p_n))\).
+
+For the eight primes \(q\le19\), an ordinary sieve up to \(10{,}000\)
+gives the following witness counts in increasing order of \(q\):
+\[
+ (c_2,c_3,c_5,c_7,c_{11},c_{13},c_{17},c_{19})
+   =(1228,617,303,200,123,100,73,68).
+\]
+For each prime its corresponding count \(c_q\)
+gives \(q^{c_q}>2Q^3\). All witnesses precede \(x_0\), so \(q\mid a(n)\)
+is impossible. For \(23\le q\le\Qzero\), \eqref{eq:strong} gives
+\(q^{t+1}>U\), while \eqref{eq:failure} gives
+\(N\ge2q^2q^{t+1}>2\cdot23^2U>2Q^3\).
+For \(\Qzero<q\le Q\), the two witnesses imply \(t\ge2\) and
+\(N\ge2q^5>2\Qzero^5>2Q^3\). Finally \(q>Q\) gives \(N\ge2q^3>2Q^3\).
+This excludes every possible \(q\). The two exact prime-counting algorithms
+of Gourdon and of Del\'eglise--Rivat in \texttt{primecount} 9.1 give the
+stated value of \(\pi(u)\) \cite{primecount}.
+
+\newpage
+\section*{Reproduction and provenance}
+From the directory containing the Go source, build the program and run
+the following commands. The first run reports the replay intervals and
+matching pairs. Each subsequent run reports the aggregate count and the
+extreme second witnesses in the specified interval.
+\begin{small}
+\begin{verbatim}
+go build -o search_a120292 search_a120292.go
+./search_a120292 --strong 1000000000000000
+./search_a120292 --two-witnesses 2822210958 4500000000 1000000000000000
+./search_a120292 --two-witnesses 4500000000 7500000000 1000000000000000
+./search_a120292 --two-witnesses 7500000000 21000000000 1000000000000000
+primecount 37346000000000000 --gourdon
+primecount 37346000000000000 --deleglise-rivat
+\end{verbatim}
+\end{small}
+The two-witness arguments specify an open lower modulus bound, a closed
+upper modulus bound, and an exclusive witness cutoff. The evidence
+directory preserves the original terminal summaries for the four full
+scans. Its replay logs document runs of the commands above from the
+same Go source. A separate trial-division check tests the required
+denominator valuations for 448 prime moduli in seven ranges.
+Additional checks reproduce the first 282 terms by exact gcd,
+compare them with the OEIS data, check the listed witness values
+by trial division, and verify the numerical bounds. The supplement contains the programs,
+evidence files and instructions for repeating the checks.
+The finite verification uses no hypothesis on zeros of \(L\)-functions.
+
+\paragraph{AI assistance.}
+This investigation was initiated by a human. OpenAI Codex developed the
+mathematical argument, wrote the verification programs, ran the
+computations, and drafted this note. The result
+has not undergone independent peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{oeis} A. Adamchuk, \href{https://oeis.org/A120292}{A120292},
+\emph{The On-Line Encyclopedia of Integer Sequences}, OEIS Foundation Inc.
+\bibitem{prior} \texttt{masmt555}, November 2026,
+\href{https://lefttosolve.com/p/oeis-a120292/agent.txt}
+{A120292 public computation report}, and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/113999}
+{open-math-agents, pull request 113999} (determinant and reduced-numerator identities).
+\bibitem{rs} J. B. Rosser and L. Schoenfeld, \emph{Approximate formulas for
+some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962),
+64--94, \href{https://doi.org/10.1215/ijm/1255631807}{equations (3.5)--(3.6)}.
+\bibitem{axler} C. Axler, \emph{On the sum of the first \(n\) prime numbers},
+\href{https://arxiv.org/abs/1606.06874}{arXiv:1606.06874}, Theorem 1.1.
+\bibitem{mr} \emph{Deterministic variants of the Miller--Rabin primality
+test}, \href{https://miller-rabin.appspot.com/}{base sets and validity thresholds}.
+\bibitem{primecount} K. Walisch and contributors,
+\href{https://github.com/kimwalisch/primecount/releases/tag/v9.1}{\texttt{primecount} 9.1}.
+\end{thebibliography}
+\end{document}

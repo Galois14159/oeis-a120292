@@ -1,0 +1,5 @@
+Completed 208/210 modulus segments, 75601741 primes, elapsed 1m37s.
+Verified two distinct primes p < 1000000000000000 congruent to -1 modulo each of 76222756 primes q in (2822210958, 4500000000].
+Largest second witness: q=4425535123 p1=247829966887 p2=2230469701991 k=252.
+Largest second multiplier: q=4425535123 p1=247829966887 p2=2230469701991 k=252.
+Elapsed: 1m37.4768929s.

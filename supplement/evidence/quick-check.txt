@@ -1,0 +1,23 @@
+Python 3.10.19; offline checks
+U = 22478556640047360544217687080; floor(cube_root(U)) = 2822210958
+C(1000000000000000) = 133333333333332933333333333344 >= U
+s = 19079501/500000; proven s < log(37346000000000000) by rational series
+floor(B(endpoint,s)) = 18521331563959979455525485491772
+2 Q^3 = 18522000000000000000000000000000; both size comparisons passed
+q=2, witnesses through 10000=1228, q^count > 2 Q^3
+q=3, witnesses through 10000=617, q^count > 2 Q^3
+q=5, witnesses through 10000=303, q^count > 2 Q^3
+q=7, witnesses through 10000=200, q^count > 2 Q^3
+q=11, witnesses through 10000=123, q^count > 2 Q^3
+q=13, witnesses through 10000=100, q^count > 2 Q^3
+q=17, witnesses through 10000=73, q^count > 2 Q^3
+q=19, witnesses through 10000=68, q^count > 2 Q^3
+282 terms by exact gcd agree with the OEIS digest 7ff07d2e704102711ab544deca7dbe762fefb23fda46d5d950f5443c7db3c715
+exemplar q=4425535123, p1=247829966887, p2=2230469701991, k2=252
+exemplar q=4425535123, p1=247829966887, p2=2230469701991, k2=252
+exemplar q=7145761663, p1=42874569977, p2=3344216458283, k2=234
+exemplar q=6335206063, p1=2964876437483, p2=3167603031499, k2=250
+exemplar q=19454846471, p1=3501872364779, p2=10739075251991, k2=276
+exemplar q=17480515991, p1=4370128997749, p2=10488309594599, k2=300
+skipped-base cases: 61 is prime; base 2 rejects 401079056743 and 9459272301649
+PASS. Large scans, global extrema and the endpoint prime count require separate runs.
