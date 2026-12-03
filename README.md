@@ -1,10 +1,14 @@
 # A finite verification of the semiprime conjecture for OEIS A120292
 
-**A120292 project contributors** · December 3, 2026 · v1.0
+**A120292 project contributors** · December 3, 2026 · v1.1
 
 For each of the first **1,005,804,901,158,490** terms of [OEIS A120292](https://oeis.org/A120292), the reduced numerator has at most two prime factors, counted with multiplicity. The verification covers every prime endpoint through **37,346,000,000,000,000**. The conjecture for all indices remains open.
 
 [Read the four-page note (PDF)](A120292-note.pdf) · [LaTeX source](supplement/A120292-note.tex) · [Verification outputs](supplement/evidence/)
+
+## Additional research results
+
+The [research notes and computations](research/README.md) include the unconditional density-one bound of four prime factors, the long initial run of composites required by a hypothetical counterexample, conditional bounds, additional computations, and the corresponding source and witness data. The [Chinese overview](research/overview.zh.md) connects each result to its argument and states the scope of the checks.
 
 ## How the verification works
 
